@@ -38,6 +38,14 @@ pred_points <- st_make_grid(rect_poly,
                             what = "centers") %>%
   st_sf()
 
+latexname <- c("$\\gamma_0$", "$\\gamma_1$", "$\\gamma_2$", "$\\alpha_{0,0}$",
+               "$\\alpha_{0,1}$", "$\\alpha_1$", "$\\alpha_2$", "$\\alpha_{rep}$",
+               "$\\alpha_{ret}$", "$p_0$", "$p_1$", "$p_2$", "$p_R$", "$p_a$",
+               "$\\sigma_0^2$", "$\\sigma_1^2$", "$\\sigma_2^2$", "$\\sigma_R^2$",
+               "$\\sigma_a^2$", "$\\sigma_\\epsilon^2$", "$d$", "$\\beta_0(s)$",
+               "$\\beta_1(s)$", "$\\beta_2(s)$", "$\\beta_0^*(s)$", "$\\beta_1^*(s)$")
+
+
 ##-------------------------------- Functions -----------------------------------
 neighborhood <- function(column_index, num_sites, dist_mat, I, c, R) {
   # Extract the column being processed
