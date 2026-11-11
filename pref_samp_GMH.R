@@ -1122,7 +1122,7 @@ folder_name <- paste0("Output/", state_abbrv, "_", pollutant, "_GMH")
 cat(paste0("Starting GMH run. See ", folder_name, " for posterior samples.\n"))
 
 start_time <- Sys.time()
-gibbs_samples <- gibbs_sampler(1500, burnin, as.matrix(modeling_time[,-(1:2)]),
+gibbs_samples <- gibbs_sampler(num_samples, burnin, as.matrix(modeling_time[,-(1:2)]),
                                Y, init_Theta,
                                init_sigma_2_epsilon, init_sigma_2, 
                                init_p, dist_matrix, R, km_range, time_values, 
@@ -1132,7 +1132,7 @@ gibbs_samples <- gibbs_sampler(1500, burnin, as.matrix(modeling_time[,-(1:2)]),
 end_time <- Sys.time()
 run_time <- end_time - start_time
 
-output <- summary_stat(gibbs_samples, burnin, 1500, num_sites, all_time)
+output <- summary_stat(gibbs_samples, burnin, num_samples, num_sites, all_time)
 latex_formating(output, folder_name)
 
 cat(paste0("Done with GMH run. See ", folder_name, ".txt for parameter estimates in LaTeX formatting.\n"))
