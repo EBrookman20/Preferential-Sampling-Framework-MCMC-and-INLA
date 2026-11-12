@@ -19,13 +19,13 @@ The main R file is pref_samp_workflow.R. (Be sure to download all files, includi
 
    OUTPUT: pref_samp_GMH_test.RData
   
-4. pref_samp_GMH.R - full run of the GMH algorithm using the identified chain length from pref_samp_GMH_test.R. Outputs posterior parameter estimates, all posterior samples, and imputed daily measurements aggregated at the county level. 
+4. pref_samp_GMH.R - full run of the GMH algorithm using the identified chain length from pref_samp_GMH_test.R. Outputs posterior parameter estimates, all posterior samples, run time, and imputed daily measurements aggregated at the county level. 
 
    INPUT: pref_samp_region.RData, pref_samp_GMH_test.RData
 
    OUTPUT: pref_samp_GMH_results.RData
   
-5. pref_samp_INLA.R - uses Integrated Nested Laplace Approximation to fit the model. Outputs posterior parameter estimates, all posterior samples, and imputed daily measurements aggregated at the county level.
+5. pref_samp_INLA.R - uses Integrated Nested Laplace Approximation to fit the model. Outputs posterior parameter estimates, all posterior samples, run time, and imputed daily measurements aggregated at the county level.
 
    INPUT: pref_samp_region.RData, pref_samp_data.RData
 
