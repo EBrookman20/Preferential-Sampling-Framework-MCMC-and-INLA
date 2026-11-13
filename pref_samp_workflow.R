@@ -16,29 +16,34 @@ setwd(dirname(getActiveDocumentContext()$path))
 library(renv)
 renv::restore() # choose option 1
 
+# install INLA - may not be needed if using renv.lock file
+# renv::install("INLA", repos = c(getOption("repos"), INLA="https://inla.r-inla-download.org/R/stable"), 
+#               type = "binary", 
+#               rebuild = TRUE, 
+#               dep = TRUE)
+
 ##-------------------------------- Libraries -----------------------------------
-library(terra)
 library(dplyr)
 library(sf)
 library(tigris)
 library(ggplot2)
-library(readxl)
+library(matrixStats)
 library(gstat)
 library(spacetime)
 library(lubridate)
 library(sp)
-library(parallel)
 library(Matrix)
 library(MASS)
+library(parallel)
 library(doParallel)
 library(foreach)
 library(JuliaCall)
 library(coda)
 library(fmesher)
 library(mvtnorm)
-library(report)
-library(ggnewscale)
+library(fields)
 library(INLA)
+library(sn)
 
 # set up Julia environment for Windows machine, used in GMH
 # download and install latest version: https://julialang.org/downloads/manual-downloads/
@@ -49,7 +54,7 @@ library(INLA)
 
 # initialize Julia environment and add libraries
 # if this throws an error, enter 'where julia' in command prompt and replace 'julia_path' with that file path
-# this may take ~10 minutes the first time it's run
+# this may take ~5 minutes the first time it's run
 julia_path <- file.path(Sys.getenv("USERPROFILE"), "AppData", "Local", "Programs", "Julia-1.13.3", "bin")
 julia <- julia_setup(JULIA_HOME = julia_path, verbose = TRUE)
 julia_library("Distributions") 

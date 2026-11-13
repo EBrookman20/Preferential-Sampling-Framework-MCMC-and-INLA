@@ -60,7 +60,7 @@ var_name <- paste0(pollutant, ".Arithmetic.Mean")
 
 # filter data
 temp <- Study_Region_Air_Pollution %>%
-  dplyr::select(var_name, Date.Local, geometry) %>%
+  dplyr::select(all_of(var_name), Date.Local, geometry) %>%
   filter(!is.na(.data[[var_name]])) %>%
   group_by(geometry) %>%
   summarize(p = n()/all_time) %>% # proportion of days recorded in time frame
